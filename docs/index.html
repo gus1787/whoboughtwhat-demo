@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WhoBoughtWhat? — an interactive SQL and Python analytics case study by Gus Phillips.">
+  <meta name="theme-color" content="#800000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WhoBoughtWhat?">
+  <meta property="og:description" content="An interactive analytics engineering case study by Gus Phillips.">
+  <meta property="og:url" content="https://gus1787.github.io/whoboughtwhat-demo/">
+  <meta property="og:image" content="https://gus1787.github.io/whoboughtwhat-demo/og.png">
+  <meta property="og:image:alt" content="WhoBoughtWhat? analytics case study preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WhoBoughtWhat?">
+  <meta name="twitter:description" content="An interactive analytics engineering case study by Gus Phillips.">
+  <meta name="twitter:image" content="https://gus1787.github.io/whoboughtwhat-demo/og.png">
+  <title>WhoBoughtWhat? | Gus Phillips</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="dashboard-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">Analytics engineering case study</p>
+    <h1>WhoBoughtWhat?</h1>
+    <p class="subtitle">Turning 80,000+ made-up offer records into four answers anyone can explore.</p>
+  </header>
+
+  <nav class="site-nav" aria-label="Project navigation">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#query-explorer">Query explorer</a></li>
+      <li><a href="#method">How it works</a></li>
+      <li><a href="https://gusphillips.com/">Back to gusphillips.com</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section id="overview" class="intro-section">
+      <div>
+        <p class="section-kicker">The short version</p>
+        <h2>From raw CSVs to useful customer insight</h2>
+        <p class="lede">I built a repeatable Python pipeline to load four CSV files of made-up data into SQLite, then wrote SQL to measure customer activity, completion, and redemption value. The dashboard below is a static snapshot of those query results, so it works anywhere GitHub Pages does.</p>
+      </div>
+      <div class="snapshot-note" aria-label="Dataset date range">
+        <span>Data snapshot</span>
+        <strong>January–June 2025, made up</strong>
+      </div>
+    </section>
+
+    <section aria-labelledby="snapshot-title">
+      <p class="section-kicker">At a glance</p>
+      <h2 id="snapshot-title">The offer funnel</h2>
+      <div class="metric-grid" id="metric-grid" aria-live="polite"></div>
+      <div class="funnel" aria-label="Offer activation funnel">
+        <div class="funnel-labels">
+          <span>Activated offers</span>
+          <span id="funnel-rate">Completed offers</span>
+        </div>
+        <div class="funnel-track"><span id="funnel-fill"></span></div>
+      </div>
+    </section>
+
+    <section id="query-explorer" aria-labelledby="query-title">
+      <p class="section-kicker">Interactive analysis</p>
+      <h2 id="query-title">Four questions, answered</h2>
+      <p class="section-intro">Pick a business question to update the chart and table. Search for a customer or adjust the number of results to explore the output.</p>
+
+      <div class="query-tabs" role="tablist" aria-label="SQL business questions">
+        <button class="query-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="query-panel" data-query="activations">1. Activations</button>
+        <button class="query-tab" type="button" role="tab" aria-selected="false" aria-controls="query-panel" data-query="inactive">2. Inactive customers</button>
+        <button class="query-tab" type="button" role="tab" aria-selected="false" aria-controls="query-panel" data-query="conversion">3. Conversion</button>
+        <button class="query-tab" type="button" role="tab" aria-selected="false" aria-controls="query-panel" data-query="redemption">4. Redemption value</button>
+      </div>
+
+      <article id="query-panel" class="query-panel" role="tabpanel" tabindex="0">
+        <div class="query-heading">
+          <div>
+            <p class="question-number" id="question-number">Question 1</p>
+            <h3 id="question-title">Who activated the most offers?</h3>
+            <p id="question-summary">Count each non-empty activation timestamp and group the results by customer.</p>
+          </div>
+          <div class="query-controls">
+            <label for="customer-search">Find customer</label>
+            <input id="customer-search" type="search" inputmode="numeric" placeholder="Customer ID">
+            <label for="result-limit">Show</label>
+            <select id="result-limit">
+              <option value="10">Top 10</option>
+              <option value="25">Top 25</option>
+              <option value="50">Top 50</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="visual-card-header">
+            <h4 id="chart-title">Top customers by activated offers</h4>
+            <p id="chart-note">Longer bars mean more activations.</p>
+          </div>
+          <div id="chart" class="bar-chart" aria-live="polite"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption id="table-caption">Query result preview</caption>
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+
+        <details class="sql-details">
+          <summary>View the SQL behind this answer</summary>
+          <pre><code id="sql-code"></code></pre>
+        </details>
+      </article>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <p class="section-kicker">Under the hood</p>
+      <h2 id="method-title">A small, repeatable analytics pipeline</h2>
+      <div class="pipeline" aria-label="Project pipeline">
+        <div class="pipeline-step"><span>01</span><strong>Source</strong><small>Four CSV files</small></div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-step"><span>02</span><strong>Load</strong><small>Reusable Python importer</small></div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-step"><span>03</span><strong>Store</strong><small>SQLite database</small></div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-step"><span>04</span><strong>Analyze</strong><small>Four documented SQL queries</small></div>
+      </div>
+      <div class="method-grid">
+        <div>
+          <h3>Designed to rerun</h3>
+          <p>The loader validates CSV headers, converts blank values to SQL nulls, and replaces existing rows so another run does not create duplicates.</p>
+        </div>
+        <div>
+          <h3>Built for explanation</h3>
+          <p>Each query lives in its own file with the assumptions stated beside it. The page shows the same results in plain language.</p>
+        </div>
+        <div>
+          <h3>Static by design</h3>
+          <p>The dashboard uses precomputed results from made-up data. It needs no API, database connection, or server-side code in the browser.</p>
+        </div>
+      </div>
+      <div class="project-links">
+        <a class="button button-primary" href="https://github.com/gus1787/whoboughtwhat-demo/blob/main/sql/SUMMARY.md">Read the analysis notes</a>
+        <a class="button button-secondary" href="https://github.com/gus1787/whoboughtwhat-demo">View the project on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Gus Phillips · Python, SQLite, SQL, and vanilla JavaScript</p>
+  </footer>
+</body>
+</html>
