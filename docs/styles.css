@@ -310,8 +310,9 @@ p {
 
 .query-controls {
   display: grid;
-  grid-template-columns: 1fr 115px;
+  grid-template-columns: auto 150px;
   align-content: start;
+  align-items: center;
   gap: 0.25rem 0.6rem;
   min-width: 290px;
 }

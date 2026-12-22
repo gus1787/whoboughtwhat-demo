@@ -128,7 +128,7 @@
     }
 
     if (!sourceRows.length) {
-      chart.innerHTML = '<p class="empty-state">No matching customer found in this dashboard preview.</p>';
+      chart.innerHTML = '<p class="empty-state">No matching customer found in these results.</p>';
       return;
     }
 
