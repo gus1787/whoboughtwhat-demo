@@ -31,3 +31,7 @@ python3 -m http.server 8000 --directory docs
 
 Then open `http://localhost:8000`. The import is repeatable: each run replaces
 the rows instead of adding duplicates.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
