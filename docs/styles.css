@@ -682,3 +682,59 @@ footer p {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep the case study, query explorer and methodology in their original order. */
+:root {
+  --maroon: #9d291b;
+  --rose: #f5f2ed;
+  --rose-strong: #e3ddd4;
+  --muted: #55504b;
+  --paper: #fffdfa;
+}
+body { background: #e8e4de; }
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 4%;
+  align-content: center;
+  text-align: left;
+  padding: 2rem max(5%, (100% - 1120px) / 2);
+  background: #171718;
+}
+.site-header::after {
+  content: "";
+  grid-area: 1 / 2 / 4 / 3;
+  background: url(sorter.webp) center / cover;
+  border-radius: 10px;
+  min-height: 230px;
+}
+.site-header .eyebrow { align-self: end; color: #ff927a; }
+.site-header h1 { font: normal clamp(2rem, 5.2vw, 4.7rem)/1.1 Georgia,serif; letter-spacing: -.045em; align-self: center; }
+.subtitle { margin: .6rem 0 0; font-weight: 400; }
+.site-nav a, .query-tab, .button, .sql-details summary, input, select { min-height: 44px; }
+.site-nav a, .site-nav li:not(:first-child)::before, .lede, .method-grid p { color: var(--ink); }
+th, tbody tr:hover, .site-nav a:hover, .site-nav a:focus-visible { background: var(--rose-strong); }
+footer { background: #201b1b; }
+@media (max-width: 760px) {
+  .site-header { display: block; padding-block: 1.4rem; }
+  .site-header::after { display: block; margin-top: 16px; min-height: 0; aspect-ratio: 2.45; }
+  .site-header h1 { font-size: 10.4vw; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #f8f5ec;
+    --maroon: #ff9076;
+    --rose: #1c1d20;
+    --rose-strong: #383334;
+    --paper: #242426;
+    --muted: #c9c3bc;
+    --line: #544c4b;
+  }
+  body { background: #121416; }
+  .snapshot-note, .metric-card, .funnel, .query-tab, .query-panel, .pipeline-step,
+  .method-grid div, .query-controls input, .query-controls select { background: var(--paper); color: var(--ink); }
+  .query-tab:hover, .query-tab:focus-visible { background: var(--rose-strong); }
+  .query-tab.is-active, .button-primary { background: var(--maroon); color: #171718; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+}
