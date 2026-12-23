@@ -1,0 +1,15 @@
+{
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    {
+      "pattern": "test.whoboughtwhat.rosettaprojects.com",
+      "custom_domain": true
+    }
+  ],
+  "preview_urls": false,
+  "assets": {
+    "directory": "./docs"
+  },
+  "name": "rosetta-test-offers",
+  "workers_dev": true
+}
